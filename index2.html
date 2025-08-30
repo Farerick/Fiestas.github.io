@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+  <!--Navbar-->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand me-auto" href="#">
+        <img
+          src="https://64.media.tumblr.com/ebca57a397d33574d7344d94e5dbf43b/daabce5858f58536-a6/s1280x1920/5ab7daed5b7f66bb0100787bffb8ff5d84f09616.pnj"
+          alt="Logo" height="60">
+      </a>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasNavbarLabel">
+            <img
+              src="https://64.media.tumblr.com/ebca57a397d33574d7344d94e5dbf43b/daabce5858f58536-a6/s1280x1920/5ab7daed5b7f66bb0100787bffb8ff5d84f09616.pnj"
+              alt="Logo" height="60">
+          </h5>
+
+          <button type="button" class="btn-close offcanvas-close-white" data-bs-dismiss="offcanvas"
+            aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+            <li class="nav-item">
+              <a class="nav-link mx-lg-2 active" aria-current="page" href="#">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link mx-lg-2" class="about-title" href="#About">Historia</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link mx-lg-2" href="#Galeria">Galeria</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link mx-lg-2" href="#Characters">Eventos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link mx-lg-2" href="#Aforo">Aforo</a>
+            </li>
+
+
+          </ul>
+        </div>
+      </div>
+
+      <a href="#" class="login-button" data-bs-toggle="modal" data-bs-target="#loginModal">Login</a>
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="offcanvas"
+        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </nav>
+  <!--End Navbar-->
+  <!-- Modal de Login Mejorado -->
+  <div class="modal fade characterL-modal" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content character-modal-content" style="border:2.5px solid #e62429;">
+        <div class="modal-header border-0">
+          <h5 class="modal-title character-modal-title" id="loginModalLabel">Iniciar Sesión</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control login-input" id="loginEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Contraseña</label>
+              <input type="password" class="form-control login-input" id="loginPassword" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginTipo" class="form-label">Tipo de cuenta</label>
+              <select id="loginTipo" class="form-select login-input" required>
+                <option value="usuario">Usuario</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button type="submit" class="btn character-modal-btn w-100">Entrar</button>
+          </form>
+          <div class="text-center mt-3">
+            <span>¿No tienes cuenta? <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal"
+                data-bs-dismiss="modal">Regístrate</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Registro Mejorado -->
+  <div class="modal fade character-modal" id="registerModal" tabindex="-1" aria-labelledby="registerModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content character-modal-content" style="border:2.5px solid #e62429;">
+        <div class="modal-header border-0">
+          <h5 class="modal-title character-modal-title" id="registerModalLabel">Registro de Usuario</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="registerName" class="form-label">Nombre</label>
+              <input type="text" class="form-control login-input" id="registerName" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerEmail" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control login-input" id="registerEmail" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerPassword" class="form-label">Contraseña</label>
+              <input type="password" class="form-control login-input" id="registerPassword" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerConfirmPassword" class="form-label">Confirmar Contraseña</label>
+              <input type="password" class="form-control login-input" id="registerConfirmPassword" required>
+            </div>
+            <div class="mb-3">
+              <label for="registerTipo" class="form-label">Tipo de cuenta</label>
+              <select id="registerTipo" class="form-select login-input" required>
+                <option value="">Selecciona tipo</option>
+                <option value="usuario">Usuario</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <button type="submit" class="btn character-modal-btn w-100">Registrarse</button>
+          </form>
+          <div class="text-center mt-3">
+            <span>¿Ya tienes cuenta? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal"
+                data-bs-dismiss="modal">Inicia sesión</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!--hero section-->
+  <section class="hero-section">
+    <div class="container py-5">
+      <div class="row justify-content-center align-items-center mb-4">
+        <div class="col-12 text-center">
+          <h1 class="spiderverse-title">¡Listo para las fiestas novembrinas?!</h1>
+          <p class="lead text-white spiderverse-desc mx-auto" style="max-width: 600px;">
+            La independencia se celebra con color, música y tradición… ¿te unes?
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--End hero section-->
+  <section class="about-section my-5" id="About">
+    <div class="container py-5">
+      <div class="row justify-content-center align-items-center mb-4">
+        <div class="col-md-4 text-center mb-3 mb-md-0">
+          <img src="https://ipcc.gov.co/wp-content/uploads/2024/08/Imagen-de-las-Fiestas1.jpeg" alt="Spiderman"
+            class="img-fluid rounded shadow" style="max-height: 1500px; animation: fadeInLeft 1.2s;">
+        </div>
+        <div class="col-md-8 text-center text-md-start">
+          <h2 class="about-title">Historia</h2>
+          <p class="text-light about-desc mb-3 mx-auto" style="max-width: 700px;">
+            Las fiestas tienen su origen en un hecho histórico muy importante: el 11 de noviembre de 1811, Cartagena de
+            Indias se convirtió en la primera ciudad de Colombia (y la segunda de América Latina, después de Caracas) en
+            declarar su independencia absoluta de España.
+          </p>
+          <p class="text-light about-desc mb-3 mx-auto" style="max-width: 700px;">
+            Este día marcó un antes y un después, porque Cartagena decidió no solo liberarse del dominio español, sino
+            también servir de ejemplo y faro de libertad para el resto del continente. Por eso se ganó el título de la
+            “Ciudad Heroica”.
+          </p>
+
+          <p class="text-light about-desc mb-3 mx-auto" style="max-width: 700px;">
+            Las Fiestas Novembrinas no son solo una rumba gigante, sino una manera de honrar la memoria de los próceres,
+            reafirmar la identidad cartagenera y exaltar la herencia afrodescendiente que dio fuerza a la independencia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!--hero section GALERIA-->
+  <section class="hero-section2" id="Galeria">
+    <div class="container py-5">
+      <div class="row align-items-center mb-4">
+        <!-- Título y texto -->
+        <div class="col-md-5 mb-3 mb-md-0">
+          <h2 class="Cosmetics-title">Galeria</h2>
+          <p class="text-light Cosmetics-desc">
+            Cada imagen refleja la esencia de esta celebración histórica: comparsas llenas de música y danza, carrozas
+            adornadas con vivos colores, la emblemática bandera cuadrilonga ondeando en cada rincón, y el entusiasmo del
+            pueblo cartagenero que honra la independencia de la ciudad. A través de estas fotografías, podrás revivir la
+            energía única de noviembre, donde la cultura, el folclor y la historia se entrelazan en un espectáculo
+            inolvidable.
+          </p>
+          <a href="#cards-Cosmetics" class="Cosmetics-btn">Ver galería</a>
+        </div>
+        <!-- Carrusel de Galeria -->
+        <div class="col-md-7">
+          <div id="CosmeticsCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner rounded shadow"
+              style="aspect-ratio: 1/1; max-width: 600px; max-height: 1200px; overflow: hidden;">
+              <div class="carousel-item active">
+                <img
+                  src="https://64.media.tumblr.com/7ac5e2e5aea44b8642e71febab072579/ca3d3c3326b827de-64/s500x750/6e82fe5fc31361eb7a5922b01c6ab3ce995c0c03.jpg"
+                  class="d-block w-100 h-100" alt="Duende Verde" style="object-fit:cover;">
+              </div>
+              <div class="carousel-item">
+                <img src="https://fortificacionescartagena.com.co/wp-content/uploads/2017/10/unnamed-1.jpg"
+                  class="d-block w-100 h-100" alt="Venom" style="object-fit:cover;">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://64.media.tumblr.com/e02961ea2a69d083bc940a991bbf2b52/ca3d3c3326b827de-11/s1280x1920/2d1e1650329d1a7e335c9d7f5d23f8da88783c35.pnj"
+                  class="d-block w-100 h-100" alt="Doctor Octopus" style="object-fit:cover;">
+              </div>
+              <div class="carousel-item">
+                <img
+                  src="https://cloudfront-us-east-1.images.arcpublishing.com/elheraldoco/RB5UAOVD3RG3LL42K4GVARRTZQ.jpg"
+                  class="d-block w-100 h-100" alt="Spot" style="object-fit:cover;">
+              </div>
+              <!-- Agrega más villanos si lo deseas -->
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#CosmeticsCarousel"
+              data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#CosmeticsCarousel"
+              data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+  <!--End hero section-->
+
+  <!-- Cards de Cosmetics -->
+  <section class="Cosmetics-cards-section my-5" id="cards-Cosmetics"
+    style="position:relative;width:100vw;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;background:linear-gradient(120deg,#1a1a1a 80%,#e62429 100%),url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;box-shadow:0 0 32px 0 #e62429cc,0 0 0 8px #e6242922;overflow-x:hidden;">
+    <div class="container py-5">
+      <div class="text-center mb-4">
+        <h2 class="Cosmetics-cards-title"
+          style="font-family:'Bebas Neue',Impact,'Arial Black',sans-serif;font-size:2.7rem;color:#fff;letter-spacing:2px;text-shadow:0 2px 16px #e62429,0 1px 0 #000;border-left:8px solid #e62429;padding-left:18px;margin-bottom:18px;animation:spiderverseTitlePop 1.2s cubic-bezier(.68,-0.55,.27,1.55);">
+          GALERIA</h2>
+        <p class="Cosmetics-cards-desc" style="color:#bfc9ff;font-size:1.1rem;letter-spacing:1px;">
+          La Galería de las Fiestas Novembrinas de Cartagena de Indias nos transporta al corazón de la tradición, la
+          alegría y el color caribeño.
+        </p>
+      </div>
+      <div class="Cosmetics-cards-frame"
+        style="background:rgba(10,10,10,0.92);border:3px solid #e62429;border-radius:2rem;box-shadow:0 0 32px 0 #e62429cc,0 0 0 8px #0008;margin:0 auto 2rem auto;max-width:1200px;padding:2.5rem 1.5rem 2rem 1.5rem;">
+        <div class="row g-4">
+          <!-- Card para agregar publicación en la galería -->
+
+          <div class="gallery-card">
+            <img src="https://auxlimpieza.com/blog/wp-content/uploads/2019/11/quesonlasfiestasdeindependencia.jpg"
+              alt="Spot">
+            <div class="gallery-card__content">
+              <p class="gallery-card__title">Vive cartagena con las fiestas novembrinas.</p>
+              <p class="gallery-card__description">Las Fiestas Novembrinas conmemoran el 11 de noviembre de 1811, fecha
+                en que Cartagena proclamó la primera independencia absoluta de la corona española en la Nueva Granada.
+              </p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img
+              src="https://bolivarense.com/wp-content/uploads/elementor/thumbs/IMG_1780-qta8fxer4rb7afmsashoaztsx8qmcw7hvo8wtgt3q8.jpeg"
+              alt="Spot">
+            <div class="gallery-card__content">
+              <p class="gallery-card__title">¿Ya te agendaste?</p>
+              <p class="gallery-card__description">Ya está todo listo para comenzar a vibrar con las Fiestas de
+                Noviembre, por eso, desde El Bolivarense.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img
+              src="https://bolivarense.com/wp-content/uploads/elementor/thumbs/4aca6a76-54ea-44f2-a1fc-53fe9aefa990-qwb038g1h5g8eskclgf8jw8zagjkz7ri79frg33wv4.jpeg"
+              alt="Spot">
+            <div class="gallery-card__content">
+              <p class="gallery-card__title">El capuchón novembrino</p>
+              <p class="gallery-card__description">La fiesta más vieja de la historia del país celebra un aniversario de
+                la Independencia de más de tres siglos de dominio español. #LaVozQueNosUne</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img
+              src="https://cloudfront-us-east-1.images.arcpublishing.com/vanguardiaeluniversal/OTQG6TSDV5GGZMZXQQSPEH36EU.jpg"
+              alt="Spot">
+            <div class="gallery-card__content">
+              <p class="gallery-card__title">Vive cartagena con las fiestas novembrinas.</p>
+              <p class="gallery-card__description">te compartimos todo el despliegue que habrá en torno a estas
+                fiestas.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img
+              src="https://64.media.tumblr.com/47858066b5c998726b1600227adcaad2/ca3d3c3326b827de-7b/s1280x1920/dcdfc11440c92bad2dbb6f57669b2314a9970e81.pnj"
+              alt="Spot">
+            <div class="gallery-card__content">
+              <p class="gallery-card__title">Cabildo Vivo de Bocachica Itmina Fanti</p>
+              <p class="gallery-card__description">El cabildo del pueblo de Bocachica con presentaciones culturales.</p>
+            </div>
+          </div>
+          <div class="gallery-card">
+            <img src="https://ipcc.gov.co/wp-content/uploads/2024/08/Imagen-de-las-Fiestas1.jpeg" alt="Spot">
+            <div class="gallery-card__content">
+              <p class="gallery-card__title">Cartagena ya tiene la imagen oficial de sus fiestas</p>
+              <p class="gallery-card__description">“Ritmo y sabor en la Fantástica”, es el concepto
+                creativo escogido a través de la convocatoria “Esencia Festiva 2024” del IPCC.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Cards Section -->
+  <section class="characters-cards-section my-5" id="Characters">
+    <div class="container py-5">
+      <div class="text-center mb-4">
+        <h2 class="characters-cards-title">Conoce los Eventos</h2>
+        <p class="characters-cards-desc">Explora los diferentes Eventos </p>
+      </div>
+      <div class="filters-wrapper my-4">
+        <span></span>
+        <span></span>
+        <div class="filters-display px-3 py-3">
+          <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label text-light mb-1">Buscar por nombre</label>
+              <input type="text" id="filtroNombre" class="form-control filter-input" placeholder="Nombre del evento">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label text-light mb-1">Tipo de evento</label>
+              <select id="filtroTipo" class="form-select filter-input">
+                <option value="">Todos</option>
+                <option value="desfiles">Desfiles</option>
+                <option value="comparsas">Comparsas</option>
+                <option value="musica">Música</option>
+                <option value="danza">Danza</option>
+                <option value="reinado">Reinado de la Independencia</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <label class="form-label text-light mb-1">Lugar</label>
+              <input type="text" id="filtroLugar" class="form-control filter-input" placeholder="Lugar">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label text-light mb-1">Fecha</label>
+              <input type="date" id="filtroFecha" class="form-control filter-input">
+            </div>
+            <div class="col-md-2">
+              <label class="form-label text-light mb-1">Costo</label>
+              <select id="filtroCosto" class="form-select filter-input">
+                <option value="">Todos</option>
+                <option value="gratis">Gratuito</option>
+                <option value="pago">Con costo</option>
+              </select>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+              <button id="btnLimpiarFiltros" class="btn filter-clean-btn w-100" title="Limpiar filtros">
+                <img src="https://cdn-icons-png.flaticon.com/512/129/129766.png" alt="Spot">
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="Characters-cards-frame">
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4 d-flex justify-content-center">
+            <div class="card">
+              <div class="content">
+                <h5 style="margin:10px 0 5px 0;">Agregar evento</h5>
+                <p style="font-size:0.95rem;text-align:center;">Agrega un nuevo evento para estar al tanto de los
+                  conciertos y actividades que se realizaran en estas fiestas</p>
+                <button type="button" class="btn character-modal-btn" data-bs-toggle="modal"
+                  data-bs-target="#modalAgregarEvento">Agregar</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- MODALS -->
+  <!-- Modal Agregar Evento -->
+  <div class="modal fade" id="modalAgregarEvento" tabindex="-1" aria-labelledby="modalAgregarEventoLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content character-modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title character-modal-title" id="modalAgregarEventoLabel">Agregar Evento</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="formAgregarEvento" enctype="multipart/form-data">
+          <div class="modal-body">
+            <div class="mb-3 text-center">
+              <label for="eventoImagen" class="form-label character-modal-desc">Imagen del evento</label>
+              <input class="form-control" type="file" id="eventoImagen" name="eventoImagen" accept="image/*" required>
+              <div id="previewImagen" class="mt-2"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="eventoNombre" class="form-label character-modal-desc">Nombre del evento</label>
+              <input type="text" class="form-control" id="eventoNombre" name="eventoNombre" required>
+            </div>
+            <div class="mb-3">
+              <div class="mb-3">
+                <label for="eventoLugar" class="form-label character-modal-desc">Lugar del evento</label>
+                <input type="text" class="form-control" id="eventoLugar" name="eventoLugar" required>
+              </div>
+              <label for="eventoDescripcion" class="form-label character-modal-desc">Descripción</label>
+              <textarea class="form-control" id="eventoDescripcion" name="eventoDescripcion" rows="3"
+                required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="eventoFecha" class="form-label character-modal-desc">Fecha del evento</label>
+              <input type="date" class="form-control" id="eventoFecha" name="eventoFecha" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label character-modal-desc">Tipo de evento</label>
+              <select class="form-select" id="eventoTipo" name="eventoTipo" required>
+                <option value="">Selecciona una opción</option>
+                <option value="desfiles">Desfiles</option>
+                <option value="comparsas">Comparsas</option>
+                <option value="musica">Música</option>
+                <option value="danza">Danza</option>
+                <option value="reinado">Reinado de la Independencia</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label character-modal-desc">¿El evento es gratuito o con costo?</label>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="eventoCosto" id="eventoGratis" value="gratis"
+                  checked>
+                <label class="form-check-label" for="eventoGratis">Gratuito</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="eventoCosto" id="eventoPago" value="pago">
+                <label class="form-check-label" for="eventoPago">Con costo</label>
+              </div>
+            </div>
+            <div class="mb-3" id="campoValorEntrada" style="display:none;">
+              <label for="eventoValor" class="form-label character-modal-desc">Valor de la entrada (COP)</label>
+              <input type="number" class="form-control" id="eventoValor" name="eventoValor" min="0" step="1000">
+            </div>
+            <div class="mb-3">
+              <label class="form-label character-modal-desc">¿El evento tiene aforo ilimitado o limitado?</label>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="eventoAforo" id="eventoAforoIlimitado"
+                  value="ilimitado" checked>
+                <label class="form-check-label" for="eventoAforoIlimitado">Ilimitado</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="eventoAforo" id="eventoAforoLimitado"
+                  value="limitado">
+                <label class="form-check-label" for="eventoAforoLimitado">Limitado</label>
+              </div>
+            </div>
+            <div class="mb-3" id="campoCantidadCupos" style="display:none;">
+              <label for="eventoCantidadCupos" class="form-label character-modal-desc">Cantidad de cupos</label>
+              <input type="number" class="form-control" id="eventoCantidadCupos" name="eventoCantidadCupos" min="1">
+            </div>
+            <!-- ...existing code... -->
+
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="character-modal-btn">Agregar Evento</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- Modal Editar Evento -->
+  <div class="modal fade" id="modalEditarEvento" tabindex="-1" aria-labelledby="modalEditarEventoLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content character-modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title character-modal-title" id="modalEditarEventoLabel">Editar Evento</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <form id="formEditarEvento" enctype="multipart/form-data">
+          <div class="modal-body">
+            <div class="mb-3 text-center">
+              <label for="editarEventoImagen" class="form-label character-modal-desc">Imagen del evento</label>
+              <div id="editarPreviewImagen" class="mb-2"></div>
+              <input class="form-control" type="file" id="editarEventoImagen" name="editarEventoImagen"
+                accept="image/*">
+              <div class="form-text text-light">Si no seleccionas una nueva imagen, se mantendrá la actual.</div>
+            </div>
+            <div class="mb-3">
+              <label for="editarEventoNombre" class="form-label character-modal-desc">Nombre del evento</label>
+              <input type="text" class="form-control" id="editarEventoNombre" name="editarEventoNombre" required>
+            </div>
+            <div class="mb-3">
+              <label for="editarEventoDescripcion" class="form-label character-modal-desc">Descripción</label>
+              <textarea class="form-control" id="editarEventoDescripcion" name="editarEventoDescripcion" rows="3"
+                required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="editarEventoFecha" class="form-label character-modal-desc">Fecha del evento</label>
+              <input type="date" class="form-control" id="editarEventoFecha" name="editarEventoFecha" required>
+            </div>
+            <div class="mb-3">
+              <label for="editarEventoLugar" class="form-label character-modal-desc">Lugar del evento</label>
+              <input type="text" class="form-control" id="editarEventoLugar" name="editarEventoLugar" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label character-modal-desc">Tipo de evento</label>
+              <select class="form-select" id="editarEventoTipo" name="editarEventoTipo" required>
+                <option value="">Selecciona una opción</option>
+                <option value="desfiles">Desfiles</option>
+                <option value="comparsas">Comparsas</option>
+                <option value="musica">Música</option>
+                <option value="danza">Danza</option>
+                <option value="reinado">Reinado de la Independencia</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label character-modal-desc">¿El evento es gratuito o con costo?</label>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="editarEventoCosto" id="editarEventoGratis"
+                  value="gratis">
+                <label class="form-check-label" for="editarEventoGratis">Gratuito</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="editarEventoCosto" id="editarEventoPago"
+                  value="pago">
+                <label class="form-check-label" for="editarEventoPago">Con costo</label>
+              </div>
+            </div>
+            <div class="mb-3" id="editarCampoValorEntrada" style="display:none;">
+              <label for="editarEventoValor" class="form-label character-modal-desc">Valor de la entrada (COP)</label>
+              <input type="number" class="form-control" id="editarEventoValor" name="editarEventoValor" min="0"
+                step="1000">
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="character-modal-btn">Guardar Cambios</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Mostrar Evento Dinámico -->
+  <div class="modal fade" id="modalMostrarEvento" tabindex="-1" aria-labelledby="modalMostrarEventoLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content character-modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title character-modal-title" id="modalMostrarEventoLabel"></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body text-center" id="modalMostrarEventoBody">
+          <!-- Aquí se rellena dinámicamente -->
+        </div>
+        <div class="modal-footer border-0 justify-content-center">
+          <button type="button" class="btn character-modal-btn" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- CARDS AFORO -->
+  <section class="characters-cards-section my-5" id="Aforo">
+    <div class="container py-5">
+      <div class="text-center mb-4">
+        <h2 class="characters-cards-title">AFOROS</h2>
+        <p class="characters-cards-desc">Explora los eventos disponibles y reserva tu cupo</p>
+      </div>
+      <div class="row mb-4 justify-content-center">
+        <div class="col-md-2">
+          <input type="text" class="form-control" id="aforoFiltroNombre" placeholder="Buscar por nombre">
+        </div>
+
+        <div class="col-md-2">
+          <input type="text" class="form-control" id="aforoFiltroLugar" placeholder="Lugar">
+        </div>
+        <div class="col-md-2">
+          <input type="date" class="form-control" id="aforoFiltroFecha">
+        </div>
+        <div class="col-md-2">
+          <select class="form-control" id="aforoFiltroEstado">
+            <option value="">Estado</option>
+            <option value="disponible">Disponible</option>
+            <option value="agotado">Agotado</option>
+          </select>
+        </div>
+      </div>
+      <div class="Characters-cards-frame">
+        <div class="row g-4 justify-content-center" id="aforo-cards-frame">
+          <!-- Aquí se agregan dinámicamente las cards de aforo -->
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+  </section>
+
+
+
+
+
+
+  <style>
+    .offcanvas-close-white {
+      filter: invert(1) brightness(2);
+    }
+
+    .custom-toggler {
+      border: none !important;
+      background: none !important;
+      padding: 0.35rem 0.7rem;
+      border-radius: 50%;
+      transition: background 0.2s;
+      outline: none;
+    }
+
+    .custom-toggler:focus,
+    .custom-toggler:hover {
+      background: rgba(230, 36, 41, 0.13);
+      box-shadow: 0 0 0 2px #e6242944;
+    }
+
+    .custom-toggler .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      width: 2.2em;
+      height: 2.2em;
+      background-size: 100% 100%;
+      border-radius: 50%;
+      transition: box-shadow 0.2s;
+    }
+  </style>
+  <script src="main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+    crossorigin="anonymous"></script>
+  <!-- Footer personalizado -->
+  <footer class="footer py-4 mt-5" style="background:linear-gradient(90deg,#23252695 80%);color:#fff;">
+    <div class="container text-center">
+      <span style="font-size:1.1rem;">Sitio realizado por <b>Erick Xavier Stephen Maurice Zambrano Ramos</b></span>
+    </div>
+  </footer>
+</body>
+
+</html>
